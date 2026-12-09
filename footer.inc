@@ -21,7 +21,7 @@
           </li>
           <li class="flex items-center gap-xs">
             <span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0">language</span>
-            <a href="index.html" class="hover:text-primary transition-colors">www.bestranspor.com</a>
+            <a href="/" class="hover:text-primary transition-colors">www.bestranspor.com</a>
           </li>
         </ul>
       </div>
@@ -30,11 +30,11 @@
       <div class="flex flex-col gap-sm">
         <h3 class="font-headline-sm text-on-surface font-bold mb-xs" data-i18n="footer.services_title">Services</h3>
         <ul class="flex flex-col gap-xs font-body-sm text-on-surface-variant text-sm">
-          <li><a href="index.html#services" class="hover:text-primary transition-colors" data-i18n="footer.service_1">Air Cargo &amp; Express</a></li>
-          <li><a href="index.html#services" class="hover:text-primary transition-colors" data-i18n="footer.service_2">Sea Freight (FCL/LCL)</a></li>
-          <li><a href="index.html#services" class="hover:text-primary transition-colors" data-i18n="footer.service_3">Land Transport &amp; Last Mile</a></li>
-          <li><a href="index.html#services" class="hover:text-primary transition-colors" data-i18n="footer.service_4">Warehousing &amp; Storage</a></li>
-          <li><a href="index.html#services" class="hover:text-primary transition-colors" data-i18n="footer.service_5">Customs Clearance / PPJK</a></li>
+          <li><a href="/#services" class="hover:text-primary transition-colors" data-i18n="footer.service_1">Air Cargo &amp; Express</a></li>
+          <li><a href="/#services" class="hover:text-primary transition-colors" data-i18n="footer.service_2">Sea Freight (FCL/LCL)</a></li>
+          <li><a href="/#services" class="hover:text-primary transition-colors" data-i18n="footer.service_3">Land Transport &amp; Last Mile</a></li>
+          <li><a href="/#services" class="hover:text-primary transition-colors" data-i18n="footer.service_4">Warehousing &amp; Storage</a></li>
+          <li><a href="/#services" class="hover:text-primary transition-colors" data-i18n="footer.service_5">Customs Clearance / PPJK</a></li>
         </ul>
       </div>
 
@@ -42,9 +42,9 @@
       <div class="flex flex-col gap-sm">
         <h3 class="font-headline-sm text-on-surface font-bold mb-xs" data-i18n="footer.company_title">Company</h3>
         <ul class="flex flex-col gap-xs font-body-sm text-on-surface-variant text-sm">
-          <li><a href="index.html#about" class="hover:text-primary transition-colors" data-i18n="footer.about_us">About Bestranspor</a></li>
-          <li><a href="projects.html" class="hover:text-primary transition-colors" data-i18n="footer.portfolio">Project Portfolio</a></li>
-          <li><a href="index.html#contact" class="hover:text-primary transition-colors" data-i18n="footer.branches">Branch Locations</a></li>
+          <li><a href="/#about" class="hover:text-primary transition-colors" data-i18n="footer.about_us">About Bestranspor</a></li>
+          <li><a href="/projects" class="hover:text-primary transition-colors" data-i18n="footer.portfolio">Project Portfolio</a></li>
+          <li><a href="/#contact" class="hover:text-primary transition-colors" data-i18n="footer.branches">Branch Locations</a></li>
           <li><a href="#" class="hover:text-primary transition-colors" data-i18n="footer.privacy_policy">Privacy Policy</a></li>
           <li><a href="#" class="hover:text-primary transition-colors" data-i18n="footer.terms_of_service">Terms of Service</a></li>
         </ul>

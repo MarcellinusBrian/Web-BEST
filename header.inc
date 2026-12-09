@@ -2,7 +2,7 @@
 <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-outline-variant/20">
   <div class="h-16 sm:h-20 w-full px-4 sm:px-md md:px-lg flex items-center justify-between mx-auto max-w-container-max">
     <!-- Logo & Nama Perusahaan -->
-    <a href="index.html#home" class="flex items-center gap-2 shrink-0">
+    <a href="/#home" class="flex items-center gap-2 shrink-0">
       <img alt="BEST Logistics Logo" class="h-9 sm:h-12 w-auto object-contain" style="max-height: 48px" src="assets/images/logo/best_logo2.png" />
       <!-- Teks ini disembunyikan di HP, baru muncul di layar tablet/desktop (sm ke atas) -->
       <span class="hidden sm:inline-block font-headline-sm text-sm xl:text-headline-sm text-primary uppercase tracking-tight font-bold whitespace-nowrap">
@@ -12,45 +12,36 @@
 
     <!-- Navigasi Desktop -->
     <nav class="hidden lg:flex items-center gap-1 xl:gap-4" id="main-nav">
-      <a
-        class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#home"
-        data-i18n="nav.home"
+      <a class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1" href="/#home" data-i18n="nav.home"
         >Home</a
       >
-      <a
-        class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#about"
-        data-i18n="nav.about"
+      <a class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1" href="/#about" data-i18n="nav.about"
         >About Us</a
       >
       <a
         class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#services"
+        href="/#services"
         data-i18n="nav.services"
         >Services</a
       >
-      <a
-        class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#fleet"
-        data-i18n="nav.fleet"
+      <a class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1" href="/#fleet" data-i18n="nav.fleet"
         >Fleet</a
       >
       <a
         class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#projects"
+        href="/#projects"
         data-i18n="nav.projects"
         >Projects</a
       >
       <a
         class="nav-link font-body-sm text-sm text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="index.html#contact"
+        href="/#contact"
         data-i18n="nav.contact"
         >Contact</a
       >
       <a
         class="nav-link font-body-sm text-sm font-bold text-primary hover:text-primary transition-colors whitespace-nowrap px-2 py-1"
-        href="tracking.html"
+        href="/tracking"
         data-i18n="nav.tracking"
         >Tracking</a
       >
@@ -84,13 +75,13 @@
   <div
     id="mobile-nav"
     class="hidden lg:hidden bg-surface-container-lowest border-t border-outline-variant/20 px-6 py-4 flex flex-col gap-1 shadow-xl animate-[fadeIn_0.2s_ease-in-out]">
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#home" data-i18n="nav.home">Home</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#about" data-i18n="nav.about">About Us</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#services" data-i18n="nav.services">Services</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#fleet" data-i18n="nav.fleet">Fleet</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#projects" data-i18n="nav.projects">Projects</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="index.html#contact" data-i18n="nav.contact">Contact</a>
-    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-primary font-bold flex items-center gap-2" href="tracking.html" data-i18n="nav.tracking">Tracking</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#home" data-i18n="nav.home">Home</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#about" data-i18n="nav.about">About Us</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#services" data-i18n="nav.services">Services</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#fleet" data-i18n="nav.fleet">Fleet</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#projects" data-i18n="nav.projects">Projects</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-on-surface hover:text-primary" href="/#contact" data-i18n="nav.contact">Contact</a>
+    <a class="py-2.5 border-b border-outline-variant/10 font-body-md text-primary font-bold flex items-center gap-2" href="/tracking" data-i18n="nav.tracking">Tracking</a>
 
     <!-- Menu Login untuk Mobile -->
     <a class="py-2.5 font-body-md text-primary font-bold flex items-center gap-2" href="http://59.153.83.135/best8" target="_blank">

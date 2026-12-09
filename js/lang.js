@@ -641,12 +641,26 @@ function getActiveLanguage() {
   return localStorage.getItem("preferred_lang") || "id";
 }
 
+// function getPageKey() {
+//   let path = window.location.pathname.split("/").pop();
+//   if (!path || path === "index.html" || path === "") {
+//     return "index";
+//   }
+//   return path.replace(".html", "").replaceAll("-", "_");
+// }
+
 function getPageKey() {
-  let path = window.location.pathname.split("/").pop();
-  if (!path || path === "index.html" || path === "") {
+  const cleanPath = window.location.pathname.replace(/\/$/, "");
+  const page = cleanPath
+    .split("/")
+    .pop()
+    .replace(/\.html$/, "");
+
+  if (!page || page === "index") {
     return "index";
   }
-  return path.replace(".html", "").replaceAll("-", "_");
+
+  return page.replaceAll("-", "_");
 }
 
 function updateInternalLinks(lang) {
