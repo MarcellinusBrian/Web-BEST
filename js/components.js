@@ -207,27 +207,96 @@ function setLinkInactive(link) {
   link.classList.add("text-on-surface-variant");
 }
 
+function isHomeLink(href) {
+  if (!href) return false;
+  if (href === "#" || href === "#home") return true;
+
+  const url = new URL(href, window.location.origin);
+  const cleanPath = normalizePath(url.pathname);
+  return cleanPath === "" && (url.hash === "" || url.hash === "#home");
+}
+
+function updateTopHomeState(navLinks) {
+  navLinks.forEach((link) => {
+    if (isHomeLink(link.getAttribute("href"))) {
+      setLinkActive(link);
+    } else {
+      setLinkInactive(link);
+    }
+  });
+}
+
+// function initScrollSpy(navLinks) {
+//   const sections = document.querySelectorAll("section[id]");
+
+//   const observerOptions = {
+//     root: null,
+//     // -96px di atas disesuaikan dengan scroll-padding-top CSS kamu
+//     rootMargin: "-96px 0px -50% 0px",
+//     threshold: 0.1,
+//   };
+
+//   const observer = new IntersectionObserver((entries) => {
+//     // Jika masih di paling atas halaman (Home)
+//     if (window.scrollY < 100) {
+//       navLinks.forEach((link) => {
+//         const href = link.getAttribute("href");
+//         if (href === "/" || href === "#" || href === "/#home" || href === "#home") {
+//           setLinkActive(link);
+//         } else {
+//           setLinkInactive(link);
+//         }
+//       });
+//       return;
+//     }
+
+//     entries.forEach((entry) => {
+//       if (entry.isIntersecting) {
+//         const id = entry.target.getAttribute("id");
+
+//         navLinks.forEach((link) => {
+//           const href = link.getAttribute("href");
+//           if (href && (href.endsWith("#" + id) || href === "#" + id)) {
+//             setLinkActive(link);
+//           } else {
+//             setLinkInactive(link);
+//           }
+//         });
+//       }
+//     });
+//   }, observerOptions);
+
+//   sections.forEach((section) => observer.observe(section));
+// }
+
 function initScrollSpy(navLinks) {
   const sections = document.querySelectorAll("section[id]");
 
+  // 1. Langsung nyalakan menu Home saat halaman pertama kali dibuka di posisi atas
+  if (window.scrollY < 150) {
+    updateTopHomeState(navLinks);
+  }
+
+  // 2. Pastikan menu Home menyala kembali setiap kali user scroll mentok ke atas
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.scrollY < 150) {
+        updateTopHomeState(navLinks);
+      }
+    },
+    { passive: true },
+  );
+
   const observerOptions = {
     root: null,
-    // -96px di atas disesuaikan dengan scroll-padding-top CSS kamu
     rootMargin: "-96px 0px -50% 0px",
     threshold: 0.1,
   };
 
   const observer = new IntersectionObserver((entries) => {
-    // Jika masih di paling atas halaman (Home)
-    if (window.scrollY < 100) {
-      navLinks.forEach((link) => {
-        const href = link.getAttribute("href");
-        if (href === "/" || href === "#" || href === "/#home" || href === "#home") {
-          setLinkActive(link);
-        } else {
-          setLinkInactive(link);
-        }
-      });
+    if (window.scrollY < 150) {
+      updateTopHomeState(navLinks);
       return;
     }
 
@@ -237,7 +306,10 @@ function initScrollSpy(navLinks) {
 
         navLinks.forEach((link) => {
           const href = link.getAttribute("href");
-          if (href && (href.endsWith("#" + id) || href === "#" + id)) {
+          if (!href) return;
+
+          const url = new URL(href, window.location.origin);
+          if (url.hash === "#" + id) {
             setLinkActive(link);
           } else {
             setLinkInactive(link);
