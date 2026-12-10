@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# 1. Redirect URL yang masih pakai .html ke URL bersih (biar sama seperti perilaku Vercel & bagus untuk SEO)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# 2. Redirect /index ke /
+RewriteRule ^index$ / [R=301,L]
+
+# 3. Arahkan URL tanpa .html (misal /tracking) ke file aslinya (tracking.html) secara internal
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [L]
