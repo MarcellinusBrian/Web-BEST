@@ -42,7 +42,7 @@
               <span class="font-label-md text-primary uppercase tracking-wider font-bold text-xs" data-i18n="tracking.tag">Real-Time Cargo Tracking</span>
               <h1 class="font-headline-lg text-display-lg text-on-surface font-bold" data-i18n="tracking.title">Lacak Posisi Kargo Anda</h1>
               <p class="font-body-md text-on-surface-variant" data-i18n="tracking.desc">
-                Masukkan Nomor Resi / AWB / Booking Number untuk memantau status posisi muatan secara langsung.
+                Pilih jalur pengiriman terlebih dahulu, lalu masukkan Nomor Resi / AWB / Booking Number untuk memantau status muatan.
               </p>
             </div>
 
@@ -50,49 +50,87 @@
             <form
               id="tracking-form"
               onsubmit="handleSearch(event)"
-              class="bg-surface-container-lowest p-sm md:p-md rounded-2xl shadow-lg w-full max-w-2xl flex flex-col md:flex-row gap-sm items-center border border-outline-variant/30 mt-xs">
-              <div class="relative w-full flex-1">
-                <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[22px]">search</span>
-                <input
-                  id="awb-input"
-                  class="w-full bg-surface py-sm pl-xl pr-10 rounded-xl border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none font-data-mono font-bold text-on-surface transition-all placeholder:font-body-md placeholder:font-normal placeholder:text-outline"
-                  data-i18n-placeholder="tracking.placeholder_awb"
-                  placeholder="Masukkan No. AWB / Booking No..."
-                  type="text"
-                  maxlength="20"
-                  autocomplete="off"
-                  required />
+              class="bg-surface-container-lowest p-md rounded-2xl shadow-lg w-full max-w-2xl flex flex-col gap-md border border-outline-variant/30 mt-xs text-left">
+              <!-- Step 1: Pilih Jalur (Udara / Laut) -->
+              <div id="mode-selector-wrapper" class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm pb-sm border-b border-outline-variant/20">
+                <div class="flex items-center gap-xs">
+                  <span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center flex-shrink-0">1</span>
+                  <span class="font-label-md text-xs font-bold uppercase tracking-wider text-on-surface" data-i18n="tracking.mode_label"> Pilih Jalur Pengiriman : </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm w-full sm:w-auto">
+                  <!-- Radio Udara -->
+                  <label
+                    id="label-mode-udara"
+                    class="flex items-center justify-center sm:justify-start gap-xs px-md py-xs rounded-xl border border-outline-variant/40 bg-surface hover:border-primary/60 cursor-pointer transition-all select-none">
+                    <input type="radio" name="shipment_mode" value="udara" onchange="onModeChange()" class="w-4 h-4 cursor-pointer accent-primary" />
+                    <span class="material-symbols-outlined text-[18px] text-primary">flight</span>
+                    <span class="font-label-md text-xs font-bold uppercase tracking-wider text-on-surface" data-i18n="tracking.mode_air">Udara</span>
+                  </label>
+
+                  <!-- Radio Laut -->
+                  <label
+                    id="label-mode-laut"
+                    class="flex items-center justify-center sm:justify-start gap-xs px-md py-xs rounded-xl border border-outline-variant/40 bg-surface hover:border-primary/60 cursor-pointer transition-all select-none">
+                    <input type="radio" name="shipment_mode" value="laut" onchange="onModeChange()" class="w-4 h-4 cursor-pointer accent-primary" />
+                    <span class="material-symbols-outlined text-[18px] text-primary">directions_boat</span>
+                    <span class="font-label-md text-xs font-bold uppercase tracking-wider text-on-surface" data-i18n="tracking.mode_sea">Laut</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pesan Peringatan Jika Belum Pilih Jalur -->
+              <p id="mode-warning-msg" data-i18n="tracking.mode_warning" class="hidden text-xs text-error font-semibold -mt-xs">
+                * Silakan pilih jalur Udara atau Laut terlebih dahulu sebelum memasukkan nomor resi.
+              </p>
+
+              <!-- Step 2: Input No. AWB & Tombol Cek -->
+              <div class="flex flex-col md:flex-row gap-sm items-center w-full">
+                <div class="relative w-full flex-1">
+                  <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[22px]">search</span>
+                  <input
+                    id="awb-input"
+                    class="w-full bg-surface py-sm pl-xl pr-10 rounded-xl border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none font-data-mono font-bold text-on-surface transition-all placeholder:font-body-md placeholder:font-normal placeholder:text-outline opacity-60 cursor-not-allowed"
+                    placeholder="Pilih jalur (Udara / Laut) terlebih dahulu..."
+                    type="text"
+                    maxlength="20"
+                    autocomplete="off"
+                    disabled
+                    required />
+                  <button
+                    type="button"
+                    id="clear-awb-btn"
+                    onclick="clearAwbInput()"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-high hover:bg-outline-variant/40 text-on-surface-variant items-center justify-center transition-all cursor-pointer"
+                    title="Hapus Input">
+                    <span class="material-symbols-outlined text-[14px]">close</span>
+                  </button>
+                </div>
                 <button
-                  type="button"
-                  id="clear-awb-btn"
-                  onClick="clearAwbInput()"
-                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-high hover:bg-outline-variant/40 text-on-surface-variant items-center justify-center transition-all cursor-pointer"
-                  title="Hapus Input">
-                  <span class="material-symbols-outlined text-[14px]">close</span>
+                  type="submit"
+                  class="w-full md:w-auto bg-primary text-on-primary px-xl h-[48px] rounded-xl font-label-md text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-xs shadow-md font-bold whitespace-nowrap cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">radar</span>
+                  <span data-i18n="tracking.btn_check">Cek Status</span>
                 </button>
               </div>
-              <button
-                type="submit"
-                class="w-full md:w-auto bg-primary text-on-primary px-xl h-[48px] rounded-xl font-label-md text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-xs shadow-md font-bold whitespace-nowrap">
-                <span class="material-symbols-outlined text-[18px]">radar</span>
-                <span data-i18n="tracking.btn_check">Cek Status</span>
-              </button>
             </form>
 
             <!-- Quick Demo -->
-            <div class="flex items-center gap-xs text-xs font-label-md text-on-surface-variant mt-xs flex-wrap justify-center">
+            <!-- <div class="flex items-center gap-xs text-xs font-label-md text-on-surface-variant mt-xs flex-wrap justify-center">
               <span data-i18n="tracking.sample_label">Contoh No. Resi Simulasi:</span>
               <button
-                onclick="setSampleAwb('JO112233445')"
-                class="bg-surface-container-lowest hover:bg-surface-container px-xs py-1 rounded border border-outline-variant/40 text-primary font-bold transition-colors">
-                JO112233445
+                type="button"
+                onclick="setSampleAwb('JO112233445', 'udara')"
+                class="bg-surface-container-lowest hover:bg-surface-container px-xs py-1 rounded border border-outline-variant/40 text-primary font-bold transition-colors cursor-pointer">
+                JO112233445 (Udara)
               </button>
               <button
-                onclick="setSampleAwb('JO123456789')"
-                class="bg-surface-container-lowest hover:bg-surface-container px-xs py-1 rounded border border-outline-variant/40 text-primary font-bold transition-colors">
-                JO123456789
+                type="button"
+                onclick="setSampleAwb('JO123456789', 'laut')"
+                class="bg-surface-container-lowest hover:bg-surface-container px-xs py-1 rounded border border-outline-variant/40 text-primary font-bold transition-colors cursor-pointer">
+                JO123456789 (Laut)
               </button>
-            </div>
+            </div> -->
           </div>
         </div>
 
@@ -234,7 +272,7 @@
             <div class="flex flex-col gap-xs">
               <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface" data-i18n="tracking.error_title">Nomor Resi Tidak Ditemukan</h3>
               <p class="font-body-md text-on-surface-variant max-w-md" data-i18n="tracking.error_desc">
-                Silakan periksa kembali Nomor AWB atau Booking Number yang Anda masukkan. Pastikan tidak ada kesalahan ketik.
+                Silakan periksa kembali Nomor AWB atau Booking Number yang Anda masukkan. Pastikan jalur pengiriman (Udara / Laut) sudah sesuai.
               </p>
             </div>
             <a
@@ -255,7 +293,53 @@
     <script src="js/lang.js"></script>
 
     <script>
-      async function loadTrackingData(awbKey) {
+      const awbInput = document.getElementById("awb-input");
+      const clearBtn = document.getElementById("clear-awb-btn");
+
+      function getSelectedMode() {
+        const checked = document.querySelector('input[name="shipment_mode"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function onModeChange() {
+        const mode = getSelectedMode();
+        const labelUdara = document.getElementById("label-mode-udara");
+        const labelLaut = document.getElementById("label-mode-laut");
+        const warningMsg = document.getElementById("mode-warning-msg");
+        const isEn = new URLSearchParams(window.location.search).get("lang") === "en";
+
+        if (warningMsg) warningMsg.classList.add("hidden");
+
+        // Reset & highlight kotak pilihan aktif
+        [labelUdara, labelLaut].forEach((lbl) => {
+          if (!lbl) return;
+          lbl.classList.remove("border-primary", "bg-primary/10");
+          lbl.classList.add("border-outline-variant/40", "bg-surface");
+        });
+
+        const activeLabel = mode === "udara" ? labelUdara : mode === "laut" ? labelLaut : null;
+        if (activeLabel) {
+          activeLabel.classList.remove("border-outline-variant/40", "bg-surface");
+          activeLabel.classList.add("border-primary", "bg-primary/10");
+        }
+
+        if (awbInput && mode) {
+          awbInput.disabled = false;
+          awbInput.classList.remove("opacity-60", "cursor-not-allowed");
+
+          if (mode === "udara") {
+            awbInput.setAttribute("data-i18n-placeholder", "tracking.placeholder_air");
+            awbInput.placeholder = isEn ? "Enter Air AWB / HAWB No..." : "Masukkan No. AWB / HAWB Udara...";
+          } else {
+            awbInput.setAttribute("data-i18n-placeholder", "tracking.placeholder_sea");
+            awbInput.placeholder = isEn ? "Enter Sea BL / Booking No..." : "Masukkan No. BL / Booking Laut...";
+          }
+
+          awbInput.focus();
+        }
+      }
+
+      async function loadTrackingData(awbKey, mode) {
         const resultCard = document.getElementById("tracking-result");
         const errorCard = document.getElementById("tracking-error");
         const submitBtn = document.querySelector("#tracking-form button[type='submit']");
@@ -265,24 +349,6 @@
         submitBtn.disabled = true;
 
         try {
-          // Panggil backend PHP proxy
-          // const response = await fetch("./track.php", {
-          //   method: "POST",
-          //   headers: {
-          //     "Content-Type": "application/json",
-          //   },
-          //   body: JSON.stringify({ HAWBNo: awbKey }),
-          // });
-
-          // UNTUK DEMO DI VERCEL
-          // const response = await fetch("/api/track", {
-          //   method: "POST",
-          //   headers: {
-          //     "Content-Type": "application/json",
-          //   },
-          //   body: JSON.stringify({ HAWBNo: awbKey }),
-          // });
-
           const VERCEL_API_URL = "https://web-bestranspor.vercel.app/api/track";
 
           const response = await fetch(VERCEL_API_URL, {
@@ -290,7 +356,10 @@
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ HAWBNo: awbKey }),
+            body: JSON.stringify({
+              HAWBNo: awbKey,
+              mode: mode, // "udara" (BEST) atau "laut" (ESI)
+            }),
           });
 
           const data = await response.json();
@@ -298,7 +367,6 @@
 
           if (!response.ok || data.error || data.debug_error) {
             console.error("Detail Error API:", data);
-
             resultCard.classList.add("hidden");
             errorCard.classList.remove("hidden");
             errorCard.classList.add("flex");
@@ -334,83 +402,6 @@
         return { step: 2, percent: "50%" };
       }
 
-      // FUNGSI MERENDER DATA DARI API KE UI TIMELINE
-      // function processApiResponse(apiResponse) {
-      //   const resultCard = document.getElementById("tracking-result");
-      //   const errorCard = document.getElementById("tracking-error");
-
-      //   errorCard.classList.add("hidden");
-      //   errorCard.classList.remove("flex");
-      //   resultCard.classList.remove("hidden");
-
-      //   // Ambil status terbaru
-      //   const latestData = apiResponse[apiResponse.length - 1];
-
-      //   // Update Header Status & Resi
-      //   document.getElementById("result-status-title").innerText = latestData.StatusName || "Status Pengiriman";
-      //   document.getElementById("meta-awb").innerText = latestData.HAWB || "-";
-      //   document.getElementById("meta-remark").innerText = latestData.Remark || "-";
-      //   document.getElementById("meta-last-update").innerText = latestData.Statusdate || "-";
-
-      //   document.getElementById("btn-wa-cs").href = `https://wa.me/6282171789853?text=Halo%20Admin%2C%20saya%20mau%20tanya%20status%20AWB%20${latestData.HAWB}`;
-
-      //   // Stepper Progress
-      //   const statusCode = latestData.StatusCode || "";
-      //   const stepInfo = getStepLevel(statusCode);
-      //   document.getElementById("progress-line-fill").style.width = stepInfo.percent;
-
-      // Update Badge Status
-      // const badgeContainer = document.getElementById("result-badge-container");
-      // if (badgeContainer) {
-      //   if (stepInfo.step === 4) {
-      //     badgeContainer.innerHTML = `<span class="inline-flex items-center gap-xs bg-[#25D366]/10 text-[#25D366] px-md py-xs rounded-full font-label-md text-xs font-bold uppercase tracking-wider"><span class="w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span> DELIVERED</span>`;
-      //   } else {
-      //     badgeContainer.innerHTML = `<span class="inline-flex items-center gap-xs bg-primary/10 text-primary px-md py-xs rounded-full font-label-md text-xs font-bold uppercase tracking-wider"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> ${latestData.StatusName}</span>`;
-      //   }
-      // }
-
-      // RENDER TIMELINE VERTIKAL (baru ke lama)
-      // const container = document.getElementById("timeline-container");
-      // container.innerHTML = "";
-
-      // const reversedHistory = [...apiResponse].reverse();
-
-      // reversedHistory.forEach((item, index) => {
-      //   const isLatest = index === 0;
-
-      // Format Tanggal
-      //     const dateObj = new Date(item.Statusdate);
-      //     const dateStr = !isNaN(dateObj) ? dateObj.toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : item.Statusdate;
-      //     const timeStr = !isNaN(dateObj) ? dateObj.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "";
-
-      //     const textStyle = isLatest ? "text-primary font-bold text-body-md" : "text-on-surface-variant text-body-sm";
-      //     const dotStyle = isLatest ? "bg-primary text-on-primary ring-4 ring-primary/20 scale-110" : "bg-outline-variant/60 text-transparent";
-
-      //     const rowHtml = `
-      //       <div class="flex items-start gap-md relative group">
-      //         <div class="w-20 md:w-24 flex flex-col text-right pt-0.5 flex-shrink-0">
-      //           <span class="font-data-mono text-xs ${isLatest ? "text-primary font-bold" : "text-on-surface-variant"}">${dateStr}</span>
-      //           <span class="font-data-mono text-[11px] text-on-surface-variant/70">${timeStr}</span>
-      //         </div>
-
-      //         <div class="relative flex flex-col items-center flex-shrink-0 min-h-[64px]">
-      //           ${index !== reversedHistory.length - 1 ? '<div class="absolute top-3 bottom-0 w-0.5 bg-outline-variant/30 left-1/2 -translate-x-1/2"></div>' : ""}
-      //           <div class="relative z-10 w-3.5 h-3.5 rounded-full ${dotStyle} transition-all mt-1 flex items-center justify-center">
-      //             ${isLatest ? '<span class="material-symbols-outlined text-[10px]">check</span>' : ""}
-      //           </div>
-      //         </div>
-
-      //         <div class="flex-1 pb-lg pt-0.5">
-      //           <p class="${textStyle} leading-relaxed">
-      //             <span class="uppercase font-bold">[${item.StatusName || "STATUS"}]</span> - ${item.Remark || "Tidak ada catatan"}
-      //           </p>
-      //         </div>
-      //       </div>
-      //     `;
-      //     container.insertAdjacentHTML("beforeend", rowHtml);
-      //   });
-      // }
-
       function processApiResponse(apiResponse) {
         const resultCard = document.getElementById("tracking-result");
         const errorCard = document.getElementById("tracking-error");
@@ -422,10 +413,10 @@
         // 1. Urutkan dari terlama ke terbaru berdasarkan Statusdate
         const sortedData = [...apiResponse].sort((a, b) => new Date(a.Statusdate) - new Date(b.Statusdate));
 
-        // 2. Hapus duplikat (kombinasi StatusCode + StatusName + Remark + Tanggal/Jam sampai menit)
+        // 2. Hapus duplikat
         const seen = new Set();
         const uniqueHistory = sortedData.filter((item) => {
-          const cleanDate = (item.Statusdate || "").substring(0, 16); // Ambil YYYY-MM-DD HH:mm (abaikan selisih detik)
+          const cleanDate = (item.Statusdate || "").substring(0, 16);
           const uniqueKey = `${item.StatusCode}|${item.StatusName}|${item.Remark}|${cleanDate}`.toLowerCase().trim();
 
           if (seen.has(uniqueKey)) return false;
@@ -433,10 +424,8 @@
           return true;
         });
 
-        // Ambil status terbaru dari data yang sudah bersih
         const latestData = uniqueHistory[uniqueHistory.length - 1];
 
-        // Update Header Status & Resi
         document.getElementById("result-status-title").innerText = latestData.StatusName || "Status Pengiriman";
         document.getElementById("meta-awb").innerText = latestData.HAWB || "-";
         document.getElementById("meta-remark").innerText = latestData.Remark || "-";
@@ -444,12 +433,10 @@
 
         document.getElementById("btn-wa-cs").href = `https://wa.me/6282171789853?text=Halo%20Admin%2C%20saya%20mau%20tanya%20status%20AWB%20${latestData.HAWB}`;
 
-        // Stepper Progress
         const statusCode = latestData.StatusCode || "";
         const stepInfo = getStepLevel(statusCode);
         document.getElementById("progress-line-fill").style.width = stepInfo.percent;
 
-        // Update Badge Status
         const badgeContainer = document.getElementById("result-badge-container");
         if (badgeContainer) {
           if (stepInfo.step === 4) {
@@ -459,7 +446,6 @@
           }
         }
 
-        // RENDER TIMELINE VERTIKAL (baru ke lama)
         const container = document.getElementById("timeline-container");
         container.innerHTML = "";
 
@@ -476,32 +462,29 @@
           const dotStyle = isLatest ? "bg-primary text-on-primary ring-4 ring-primary/20 scale-110" : "bg-outline-variant/60 text-transparent";
 
           const rowHtml = `
-      <div class="flex items-start gap-md relative group">
-        <div class="w-20 md:w-24 flex flex-col text-right pt-0.5 flex-shrink-0">
-          <span class="font-data-mono text-xs ${isLatest ? "text-primary font-bold" : "text-on-surface-variant"}">${dateStr}</span>
-          <span class="font-data-mono text-[11px] text-on-surface-variant/70">${timeStr}</span>
-        </div>
+            <div class="flex items-start gap-md relative group">
+              <div class="w-20 md:w-24 flex flex-col text-right pt-0.5 flex-shrink-0">
+                <span class="font-data-mono text-xs ${isLatest ? "text-primary font-bold" : "text-on-surface-variant"}">${dateStr}</span>
+                <span class="font-data-mono text-[11px] text-on-surface-variant/70">${timeStr}</span>
+              </div>
 
-        <div class="relative flex flex-col items-center flex-shrink-0 min-h-[64px]">
-          ${index !== reversedHistory.length - 1 ? '<div class="absolute top-3 bottom-0 w-0.5 bg-outline-variant/30 left-1/2 -translate-x-1/2"></div>' : ""}
-          <div class="relative z-10 w-3.5 h-3.5 rounded-full ${dotStyle} transition-all mt-1 flex items-center justify-center">
-            ${isLatest ? '<span class="material-symbols-outlined text-[10px]">check</span>' : ""}
-          </div>
-        </div>
+              <div class="relative flex flex-col items-center flex-shrink-0 min-h-[64px]">
+                ${index !== reversedHistory.length - 1 ? '<div class="absolute top-3 bottom-0 w-0.5 bg-outline-variant/30 left-1/2 -translate-x-1/2"></div>' : ""}
+                <div class="relative z-10 w-3.5 h-3.5 rounded-full ${dotStyle} transition-all mt-1 flex items-center justify-center">
+                  ${isLatest ? '<span class="material-symbols-outlined text-[10px]">check</span>' : ""}
+                </div>
+              </div>
 
-        <div class="flex-1 pb-lg pt-0.5">
-          <p class="${textStyle} leading-relaxed">
-            <span class="uppercase font-bold">[${item.StatusName || "STATUS"}]</span> - ${item.Remark || "Tidak ada catatan"}
-          </p>
-        </div>
-      </div>
-    `;
+              <div class="flex-1 pb-lg pt-0.5">
+                <p class="${textStyle} leading-relaxed">
+                  <span class="uppercase font-bold">[${item.StatusName || "STATUS"}]</span> - ${item.Remark || "Tidak ada catatan"}
+                </p>
+              </div>
+            </div>
+          `;
           container.insertAdjacentHTML("beforeend", rowHtml);
         });
       }
-
-      const awbInput = document.getElementById("awb-input");
-      const clearBtn = document.getElementById("clear-awb-btn");
 
       function toggleClearBtn() {
         if (awbInput && clearBtn) {
@@ -526,11 +509,19 @@
       function handleSearch(e) {
         if (e) e.preventDefault();
 
+        const mode = getSelectedMode();
+        const warningMsg = document.getElementById("mode-warning-msg");
+
+        if (!mode) {
+          if (warningMsg) warningMsg.classList.remove("hidden");
+          return;
+        }
+
         const rawVal = document.getElementById("awb-input").value.trim();
         const cleanVal = rawVal.replace(/[^a-zA-Z0-9-]/g, "").toUpperCase();
 
         if (cleanVal) {
-          loadTrackingData(cleanVal);
+          loadTrackingData(cleanVal, mode);
         } else {
           const resultCard = document.getElementById("tracking-result");
           const errorCard = document.getElementById("tracking-error");
@@ -549,13 +540,19 @@
         }
       }
 
-      function setSampleAwb(awb) {
-        if (awbInput) {
-          awbInput.value = awb;
-          toggleClearBtn();
-          loadTrackingData(awb);
-        }
-      }
+      // function setSampleAwb(awb, mode = "udara") {
+      //   const targetRadio = document.querySelector(`input[name="shipment_mode"][value="${mode}"]`);
+      //   if (targetRadio) {
+      //     targetRadio.checked = true;
+      //     onModeChange();
+      //   }
+
+      //   if (awbInput) {
+      //     awbInput.value = awb;
+      //     toggleClearBtn();
+      //     loadTrackingData(awb, mode);
+      //   }
+      // }
 
       function copyAwb() {
         const awbText = document.getElementById("meta-awb").innerText;
@@ -565,6 +562,7 @@
 
       document.addEventListener("DOMContentLoaded", () => {
         if (awbInput) awbInput.value = "";
+        document.querySelectorAll('input[name="shipment_mode"]').forEach((r) => (r.checked = false));
       });
     </script>
   </body>
