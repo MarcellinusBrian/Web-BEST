@@ -104,7 +104,7 @@ export default async function handler(req, res) {
   }
 
   // Validasi jalur pengiriman (udara = BEST, laut = ESI)
-  const cleanMode = String(mode || "")
+  const cleanMode = String(mode || "udara")
     .trim()
     .toLowerCase();
   if (cleanMode !== "udara" && cleanMode !== "laut") {
